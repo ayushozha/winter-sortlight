@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.500
+Do we have enough teal beads for eight bracelets?
+
+00:00:04.950 --> 00:00:09.400
+At a school craft table, losing count means sorting everything twice.
+
+00:00:10.000 --> 00:00:14.600
+Sortlight turns a single photo into a count you can check.
+
+00:00:15.000 --> 00:00:19.700
+This is a generated sample with twenty-four beads on white paper.
+
+00:00:20.000 --> 00:00:24.850
+Let’s open the same picture as a new file, with no labels.
+
+00:00:25.000 --> 00:00:29.600
+The browser finds clusters of color and skips gray shadows.
+
+00:00:30.000 --> 00:00:34.750
+Each question mark means the model needs help. Start with this orange bead.
+
+00:00:35.000 --> 00:00:39.500
+Call it Tangerine, and press Teach.
+
+00:00:40.000 --> 00:00:44.700
+Six more beads match. One example gives us seven in total.
+
+00:00:45.000 --> 00:00:49.700
+Teach a teal bead next. Now there are eight in that group.
+
+00:00:50.000 --> 00:00:54.650
+One plum example brings the count to twenty-two out of twenty-four.
+
+00:00:55.000 --> 00:00:59.750
+A tiny supervised model learns the average color of each group.
+
+00:01:00.000 --> 00:01:04.750
+It measures distance in red, green and blue. Closer means more similar.
+
+00:01:05.000 --> 00:01:09.650
+If the two closest groups nearly tie, the bead stays open.
+
+00:01:10.000 --> 00:01:14.650
+Even a clear favorite has to pass a second test.
+
+00:01:15.000 --> 00:01:19.750
+Look at the gold bead. Tangerine is just over eighteen points away.
+
+00:01:20.000 --> 00:01:24.700
+Raise the limit to nineteen. Suddenly that gold bead counts as orange.
+
+00:01:25.000 --> 00:01:29.700
+Bring it back to eighteen and the question mark returns.
+
+00:01:30.000 --> 00:01:34.800
+Instead of hiding a bad guess, the slider lets you see it happen.
+
+00:01:35.000 --> 00:01:39.700
+Review the two exceptions. Give the pink bead its own name, Rose.
+
+00:01:40.000 --> 00:01:44.700
+Teach Gold next. All twenty-four now have a color.
+
+00:01:45.000 --> 00:01:49.600
+Five examples, nineteen predictions, and exactly eight teal beads.
+
+00:01:50.000 --> 00:01:54.850
+Export a spreadsheet with every decision, its distance, and the group total.
+
+00:01:55.000 --> 00:01:59.650
+The photo stays in this tab. No account or cloud model needed.
+
+00:02:00.000 --> 00:02:04.800
+Touching beads and uneven light can fool it. Always check the photo.
+
+00:02:05.000 --> 00:02:09.650
+One teal bead per bracelet. Eight bracelets, ready to string.

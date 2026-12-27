@@ -1,0 +1,17 @@
+{
+  "name": "winter-sortlight",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Teach a small color classifier from a few beads, inspect uncertain matches and download a count without uploading your photo.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/sortlight/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/sortlight/model.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py sortlight"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

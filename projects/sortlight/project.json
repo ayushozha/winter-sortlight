@@ -1,0 +1,8 @@
+{
+  "name": "Sortlight",
+  "pitch": "Teach a small color classifier from a few beads, inspect uncertain matches and download a count without uploading your photo.",
+  "event": "12 days of AI",
+  "eventUrl": "https://12-days-of-ai.devpost.com/",
+  "film": true,
+  "captions": true
+}

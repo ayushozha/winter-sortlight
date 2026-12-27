@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sortlight · Bead inventory</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="64" height="34" viewBox="0 0 64 34" aria-hidden="true"><path d="M3 26C3 8 50 30 59 13 C65 -2 45 2 33 17S3 35 3 26" stroke="#ffbd00" fill="none" stroke-width="4"/></svg>Sortlight</div>
+  <button class="quiet" id="help">How it works</button>
+  <button id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6-6 6 6 M12 3v13 M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>Open photo</button>
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+</header>
+<main>
+  <div class="intro">
+    <div><h1>Bead inventory</h1><p>Select a bead to teach the model its color.</p></div>
+    <button id="save" class="primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6 M12 16V3 M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>Export CSV</button>
+  </div>
+  <div id="warning" role="alert"></div>
+  <div class="work">
+    <figure>
+      <div class="stage">
+        <div class="portrait">
+          <canvas id="photo" width="1200" height="800" aria-label="Current photo"></canvas>
+          <div id="markers" role="group" aria-label="Detected beads"></div>
+        </div>
+      </div>
+      <figcaption><span id="source">Loading sample…</span>
+        <button id="reset" class="quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.6 9A9 9 0 1 1 3 15"/></svg>Reset example</button>
+      </figcaption>
+    </figure>
+    <section aria-label="Classifier">
+      <div class="row head"><h2>Color count</h2><output id="tally" aria-live="polite"></output></div>
+      <div id="groups"></div>
+      <button id="review" disabled>Loading…</button>
+      <div class="row sensitivity"><label for="limit">Match tolerance</label><output id="value" for="limit">18</output></div>
+      <input type="range" min="0" max="32" value="18" id="limit" aria-describedby="meaning">
+      <span class="sr" id="meaning">Smaller values send more uncertain matches to review. Scale is percent of the RGB cube diagonal.</span>
+      <button class="quiet" id="clear" disabled>Clear examples</button>
+    </section>
+  </div>
+</main>
+<dialog id="teacher" aria-labelledby="beadTitle">
+  <button aria-label="Close" class="quiet close">×</button>
+  <div class="detail">
+    <canvas id="crop" width="240" height="240" aria-hidden="true"></canvas>
+    <div><h2 id="beadTitle"></h2><p id="match"></p></div>
+  </div>
+  <p id="why"></p>
+  <div id="pick"></div>
+  <form id="teach">
+    <label for="color">New color</label>
+    <div class="field"><input type="text" placeholder="e.g. Rose" id="color" maxlength="22" required autocomplete="off"><button class="primary">Teach</button></div>
+  </form>
+  <div id="error" role="alert"></div>
+  <div class="row actions">
+    <button class="quiet" id="forget">Remove example</button>
+    <button class="quiet" id="ignore">Ignore bead</button>
+  </div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <button aria-label="Close" class="quiet close">×</button>
+  <h2 id="guideTitle">How it works</h2>
+  <ol>
+    <li><b>Photograph a single layer.</b> Use 1–160 colorful, similarly sized beads on white paper in even light. Leave gaps and a clear border. Try a JPEG, PNG or WebP up to 10 MB.</li>
+    <li><b>Check the dots.</b> Each cluster of colored pixels becomes a candidate. Missing, touching or clipped beads need a new photo. Select stray detections to ignore them.</li>
+    <li><b>Teach one bead per color.</b> A check marks a teaching example. The model learns each color’s average RGB value. Any other bead can become an example too.</li>
+    <li><b>Review question marks.</b> The nearest color must be within tolerance and beat the next by at least 3 points. Black to white spans 100 points. The distance is not a probability.</li>
+    <li><b>Check counts and export.</b> The file includes every candidate, even unresolved and ignored beads. Download before opening a new photo, resetting or leaving.</li>
+  </ol>
+  <p>Photos and examples stay in this tab. The sample uses an image created with OpenAI ImageGen and three preset labels.</p>
+</dialog>
+</body>
+</html>
